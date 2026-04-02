@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Approach — Limicelia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0e0d0a;--amber:#c9914a;--amber-glow:rgba(201,145,74,.12);--amber-dim:rgba(201,145,74,.35);--spore:rgba(242,234,216,.05);--tp:#f2ead8;--ts:rgba(242,234,216,.72);--tm:rgba(242,234,216,.45);--sur:#1c1a15;--rul:rgba(242,234,216,.08);--ca:.28}
 body.p-warm{--ink:#221b12;--amber:#c0803c;--amber-glow:rgba(192,128,60,.15);--amber-dim:rgba(192,128,60,.4);--tp:#f6edd8;--ts:rgba(246,237,216,.75);--tm:rgba(246,237,216,.46);--sur:#302516;--rul:rgba(246,237,216,.09);--ca:.22}
@@ -18,7 +16,7 @@ html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--tp);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;transition:background .5s,color .5s;font-size:17px;line-height:1.65}
 a{color:inherit;text-decoration:none}
 .ps{position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}
-.ps-lbl{font-family:'DM Mono',monospace;font-size:.46rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tm)}
+.ps-lbl{font-family:'DM Mono',monospace;font-size:.46rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);transition:color .4s}
 .ps-row{display:flex;gap:.35rem}
 .ps-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color .2s,transform .2s}
 .ps-dot:hover{transform:scale(1.2)}.ps-dot.on{border-color:var(--amber)}
@@ -27,68 +25,18 @@ a{color:inherit;text-decoration:none}
 .ps-dot[data-p="slate"]{background:#131820;box-shadow:0 0 0 1px rgba(126,170,191,.3)}
 .ps-dot[data-p="forest"]{background:#0d1510;box-shadow:0 0 0 1px rgba(143,175,120,.3)}
 .ps-dot[data-p="light"]{background:#f5f0e8;box-shadow:0 0 0 1px rgba(30,26,20,.2)}
-#mc{position:fixed;inset:0;z-index:0;opacity:var(--ca);pointer-events:none}
+#mc{position:fixed;inset:0;z-index:0;opacity:var(--ca);pointer-events:none;transition:opacity .5s}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.02;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 section{position:relative;z-index:2}
 .wordmark{display:inline-flex;align-items:center;gap:.9rem}
 .wordmark-glyph{width:28px;height:28px;flex-shrink:0}
-.wordmark-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1rem,1.5vw,1.15rem);font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--tp);line-height:1}
+.wordmark-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1rem,1.5vw,1.15rem);font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--tp);line-height:1;transition:color .4s}
 .hnav{position:sticky;top:0;z-index:100;background:var(--ink);transition:background .5s;display:flex;justify-content:space-between;align-items:center;padding:clamp(1rem,2vw,1.5rem) clamp(2rem,7vw,7rem)}
 .hnav::after{content:'';position:absolute;bottom:0;left:clamp(2rem,7vw,7rem);right:clamp(2rem,7vw,7rem);height:1px;background:var(--rul);opacity:0;transition:opacity .3s}
 .hnav.scrolled::after{opacity:1}
 .hnav-links{display:flex;gap:2.5rem;list-style:none}
 .hnav-links a{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);transition:color .3s}
 .hnav-links a:hover,.hnav-links a.active{color:var(--amber)}
-.pad{padding:clamp(3rem,6vh,5rem) clamp(2rem,7vw,7rem)}
-.sec-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem}
-.sec-label::before{content:'';display:block;width:24px;height:1px;background:var(--amber);opacity:.6}
-.sec-num{opacity:.5;margin-right:.2rem}
-h2.sec-title{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;line-height:1.15;color:var(--tp)}
-h2.sec-title em{font-style:italic;color:var(--amber)}
-.body-text{font-size:1.05rem;font-weight:300;line-height:1.85;color:var(--ts)}
-.body-text strong{color:var(--tp);font-weight:400}
-.divider{height:1px;background:var(--rul);margin:0 clamp(2rem,7vw,7rem)}
-.btn-p{display:inline-block;padding:.85rem 2.2rem;border:1px solid var(--amber);color:var(--ink);background:var(--amber);font-family:'DM Mono',monospace;font-size:.7rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;transition:all .35s ease}
-.btn-p:hover{background:transparent;color:var(--amber)}
-.btn-g{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);display:inline-flex;align-items:center;gap:.6rem;transition:color .3s}
-.btn-g::after{content:'→';transition:transform .3s;display:inline-block}
-.btn-g:hover{color:var(--tp)}.btn-g:hover::after{transform:translateX(5px)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .85s ease,transform .85s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.rd1{transition-delay:.1s}.rd2{transition-delay:.22s}.rd3{transition-delay:.36s}
-.content-section.alt{background:var(--sur)}.content-section{transition:background .5s}
-.page-hero{padding:clamp(4rem,8vh,7rem) clamp(2rem,7vw,7rem) clamp(2.5rem,5vh,4rem);position:relative;z-index:2}
-.page-hero .eyebrow{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:2rem}
-.page-hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.08;letter-spacing:-.02em;color:var(--tp);max-width:18ch}
-.page-hero h1 em{font-style:italic;color:var(--amber)}
-.page-hero .hero-lede{font-size:clamp(1rem,1.5vw,1.15rem);font-weight:300;line-height:1.75;color:var(--ts);max-width:54ch;margin-top:1.8rem;border-left:2px solid var(--amber-dim);padding-left:1.4rem}
-.prose{max-width:64ch}
-.prose p{font-size:1.05rem;font-weight:300;line-height:1.9;color:var(--ts);margin-bottom:1.4rem}
-.prose p strong{color:var(--tp);font-weight:400}
-.prose h3{font-size:1.2rem;font-weight:400;color:var(--tp);margin:2rem 0 .8rem}
-.arc-step{display:flex;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--rul);align-items:flex-start}
-.arc-step:last-child{border-bottom:none}
-.arc-num{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);opacity:.6;min-width:2.5rem;padding-top:.3rem}
-.arc-name{font-size:1rem;font-weight:400;color:var(--tp);margin-bottom:.3rem}
-.arc-body{font-size:.9rem;font-weight:300;line-height:1.75;color:var(--ts)}
-.tradition-block{padding:1.4rem 0;border-bottom:1px solid var(--rul)}
-.tradition-block:last-child{border-bottom:none}
-.trad-name{font-size:1rem;font-weight:400;color:var(--tp);margin-bottom:.3rem}
-.trad-origin{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.08em;color:var(--amber);opacity:.6;margin-bottom:.5rem}
-.trad-use{font-size:.88rem;font-weight:300;line-height:1.72;color:var(--ts)}
-.trad-note{font-size:.82rem;font-weight:300;font-style:italic;color:var(--tm);margin-top:.4rem}
-.principle-row{padding:1rem 0;border-bottom:1px solid var(--rul);display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start}
-.principle-row:last-child{border-bottom:none}
-.principle-num{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.1em;color:var(--amber);opacity:.5}
-.principle-text{font-size:.98rem;font-weight:300;line-height:1.78;color:var(--ts)}
-.principle-text strong{color:var(--tp);font-weight:400}
-footer{padding:1.8rem clamp(2rem,7vw,7rem);border-top:1px solid var(--rul);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;flex-wrap:wrap;gap:1rem}
-.footer-logo{font-size:.88rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--tm)}
-.footer-note{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);opacity:.6}
-.footer-links{display:flex;gap:2rem}
-.footer-links a{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.5;transition:opacity .2s}
-.footer-links a:hover{opacity:1}
-@media(max-width:700px){.hnav-links{gap:1.2rem}footer{flex-direction:column;text-align:center}}
 .hamburger{display:none;flex-direction:column;gap:4px;background:transparent;border:none;cursor:pointer;padding:.4rem}
 .hamburger span{display:block;width:22px;height:1.5px;background:var(--tm);transition:all .3s}
 .hamburger.open span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
@@ -99,234 +47,301 @@ footer{padding:1.8rem clamp(2rem,7vw,7rem);border-top:1px solid var(--rul);displ
   .hnav-links{display:none;flex-direction:column;gap:1.2rem;position:absolute;top:100%;left:0;right:0;background:var(--ink);padding:1.2rem clamp(2rem,7vw,7rem);border-bottom:1px solid var(--rul)}
   .hnav-links.open{display:flex}
 }
+.pad{padding:clamp(3rem,6vh,5rem) clamp(2rem,7vw,7rem)}
+.sec-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem;transition:color .4s}
+.sec-label::before{content:'';display:block;width:24px;height:1px;background:var(--amber);opacity:.6}
+.sec-num{opacity:.5;margin-right:.2rem}
+h2.sec-title{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;line-height:1.15;color:var(--tp);transition:color .4s}
+h2.sec-title em{font-style:italic;color:var(--amber)}
+.body-text{font-size:1.05rem;font-weight:300;line-height:1.85;color:var(--ts);transition:color .4s}
+.body-text strong{color:var(--tp);font-weight:400}
+.divider{height:1px;background:var(--rul);margin:0 clamp(2rem,7vw,7rem);transition:background .4s}
+.btn-p{display:inline-block;padding:.85rem 2.2rem;border:1px solid var(--amber);color:var(--ink);background:var(--amber);font-family:'DM Mono',monospace;font-size:.7rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;transition:all .35s ease}
+.btn-p:hover{background:transparent;color:var(--amber)}
+.btn-g{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);display:inline-flex;align-items:center;gap:.6rem;transition:color .3s}
+.btn-g::after{content:'→';transition:transform .3s;display:inline-block}
+.btn-g:hover{color:var(--tp)}.btn-g:hover::after{transform:translateX(5px)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .85s ease,transform .85s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.22s}.rd3{transition-delay:.36s}.rd4{transition-delay:.5s}
+.content-section.alt{background:var(--sur)}.content-section{transition:background .5s}
+/* HERO */
+.hero{padding:clamp(5rem,10vh,8rem) clamp(2rem,7vw,7rem) clamp(3rem,6vh,5rem);min-height:85vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;z-index:2;background-image:linear-gradient(to bottom,rgba(245,240,232,0) 0%,rgba(245,240,232,.55) 55%,rgba(245,240,232,.95) 100%),url('forest-path.jpg');background-size:cover;background-position:center top}
+body.p-dark .hero,body.p-warm .hero,body.p-slate .hero,body.p-forest .hero{background-image:linear-gradient(to bottom,rgba(14,13,10,0) 0%,rgba(14,13,10,.6) 55%,rgba(14,13,10,.97) 100%),url('forest-path.jpg')}
+.hero-headline{font-size:clamp(3rem,6.5vw,6rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;color:var(--tp);max-width:14ch;margin-bottom:2rem;transition:color .4s}
+.hero-headline em{font-style:italic;color:var(--amber)}
+.hero-lede{font-size:clamp(1rem,1.4vw,1.15rem);font-weight:300;line-height:1.8;color:var(--ts);max-width:50ch;border-left:2px solid var(--amber-dim);padding-left:1.4rem;margin-bottom:2.5rem;transition:color .4s,border-color .4s}
+.hero-sub{font-size:clamp(.88rem,3.5vw,.98rem);font-weight:300;line-height:1.7;color:var(--ts);max-width:48ch;margin-bottom:2rem;opacity:.75;transition:color .4s}
+.hero-cta{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap}
+/* PHOTO CREDIT */
+.photo-credit{font-family:'DM Mono',monospace;font-size:.44rem;letter-spacing:.06em;color:var(--tm);opacity:.5;margin-top:.6rem;line-height:1.6}
+.photo-credit a{color:var(--tm);opacity:.7;border-bottom:1px solid var(--rul)}
+/* MISSION BLOCK */
+.mission-block{padding:clamp(2.5rem,5vh,4rem) clamp(2rem,7vw,7rem);background:var(--sur);border-top:1px solid var(--rul);border-bottom:1px solid var(--rul);position:relative;z-index:2;transition:background .5s}
+.mission-body{font-size:clamp(1rem,1.5vw,1.15rem);font-weight:300;line-height:1.85;color:var(--ts);max-width:64ch;margin-bottom:1.5rem;transition:color .4s}
+.mission-body em{font-style:italic;color:var(--amber)}
+.mission-close{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:300;line-height:1.4;color:var(--tp);font-style:italic;transition:color .4s}
+/* NAME */
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+@media(max-width:800px){.name-grid{grid-template-columns:1fr}}
+.ety-row{display:flex;gap:1rem;align-items:baseline;margin-bottom:.6rem}
+.ety-word{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);min-width:5rem}
+.ety-def{font-size:.9rem;font-weight:300;color:var(--tm);transition:color .4s}
+.crossing-list{font-size:.95rem;font-weight:300;line-height:2;color:var(--ts);margin:1.2rem 0;font-style:italic;transition:color .4s}
+/* WHO */
+.who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rul);margin:.8rem 0 0;transition:background .4s}
+@media(max-width:700px){.who-grid{grid-template-columns:1fr}}
+.who-card{background:var(--ink);padding:1.8rem 2rem;transition:background .4s}
+.who-card:hover{background:var(--amber-glow)}
+.who-cluster-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);opacity:.7;margin-bottom:.9rem}
+@media(max-width:600px){.who-cluster{margin-bottom:1.5rem}}
+.who-card-name{font-size:1.05rem;font-weight:400;color:var(--tp);margin-bottom:.5rem;transition:color .4s}
+.who-card-name em{font-style:italic;color:var(--amber)}
+.who-card-scene{font-size:.9rem;font-weight:300;line-height:1.78;color:var(--ts);margin-bottom:.8rem;transition:color .4s}
+.who-card-tags{font-family:'DM Mono',monospace;font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.55}
+/* SERVICES */
+.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rul);margin:2rem 0;transition:background .4s}
+@media(max-width:700px){.service-grid{grid-template-columns:1fr}}
+.service-card{background:var(--ink);padding:1.8rem 2rem;transition:background .4s}
+.service-card:hover{background:var(--sur)}
+.service-path{font-family:'DM Mono',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);opacity:.6;margin-bottom:.5rem}
+.service-name{font-size:1.1rem;font-weight:400;color:var(--tp);margin-bottom:.6rem;transition:color .4s}
+.service-name em{font-style:italic;color:var(--amber)}
+.service-body{font-size:.9rem;font-weight:300;line-height:1.75;color:var(--ts);transition:color .4s}
+.service-badge{font-family:'DM Mono',monospace;font-size:.44rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.8rem;display:inline-block;padding:.25rem .65rem;border:1px solid var(--amber-dim);color:var(--amber)}
+/* PATHS */
+.paths-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rul);margin:2rem 0;transition:background .4s}
+@media(max-width:900px){.paths-grid{grid-template-columns:1fr}}
+.path-card{background:var(--ink);padding:2rem 2rem 2.4rem;transition:background .4s}
+.path-card:hover{background:var(--sur)}
+.path-num{font-family:'DM Mono',monospace;font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);opacity:.5;margin-bottom:.8rem}
+.path-name{font-size:1.25rem;font-weight:400;color:var(--tp);margin-bottom:.3rem;transition:color .4s}
+.path-when{font-size:.88rem;font-weight:300;font-style:italic;color:var(--amber);margin-bottom:1rem;line-height:1.4}
+.path-body{font-size:.9rem;font-weight:300;line-height:1.78;color:var(--ts);margin-bottom:1.2rem;transition:color .4s}
+.path-tags{font-family:'DM Mono',monospace;font-size:.46rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.55;line-height:2}
+.path-link{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;transition:opacity .3s}
+.path-link::after{content:'→';display:inline-block;transition:transform .3s}
+.path-link:hover{opacity:.75}.path-link:hover::after{transform:translateX(4px)}
+/* LINEAGE */
+.tradition-row{display:flex;gap:1.5rem;align-items:baseline;padding:.9rem 0;border-bottom:1px solid var(--rul);transition:border-color .4s}
+.tradition-row:last-child{border-bottom:none}
+.tradition-name{font-size:.95rem;font-weight:400;color:var(--tp);min-width:16ch;flex-shrink:0;transition:color .4s}
+.tradition-note{font-size:.88rem;font-weight:300;line-height:1.65;color:var(--tm);transition:color .4s}
+@media(max-width:600px){.tradition-row{flex-direction:column;gap:.4rem}.tradition-name{min-width:unset}}
+/* HOW WE HOLD */
+.how-prose{max-width:62ch}
+.how-prose p{font-size:1.05rem;font-weight:300;line-height:1.9;color:var(--ts);margin-bottom:1.2rem;transition:color .4s}
+.how-prose p:last-child{margin-bottom:0}
+.how-prose strong{color:var(--tp);font-weight:400}
+/* BIOS */
+.bio-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rul);margin:2rem 0;transition:background .4s}
+@media(max-width:800px){.bio-grid{grid-template-columns:1fr}}
+.bio-card{background:var(--ink);padding:2rem 2.2rem;transition:background .4s}
+.bio-avatar{width:52px;height:52px;border-radius:50%;background:var(--amber-glow);border:1px solid var(--amber-dim);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;color:var(--amber);margin-bottom:1.2rem}
+.bio-name{font-size:1.1rem;font-weight:400;color:var(--tp);margin-bottom:.2rem;transition:color .4s}
+.bio-role{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.6;margin-bottom:1rem}
+.bio-body{font-size:.9rem;font-weight:300;line-height:1.78;color:var(--ts);margin-bottom:.8rem;transition:color .4s}
+.bio-clients{font-family:'DM Mono',monospace;font-size:.48rem;letter-spacing:.06em;color:var(--amber);opacity:.55;line-height:2;margin-bottom:.8rem}
+.bio-tags{font-family:'DM Mono',monospace;font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.55;line-height:2.2}
+/* PARTNER */
+.partner-card{border:1px solid var(--amber-dim);padding:1.8rem 2rem;background:var(--amber-glow);margin:2rem 0}
+.partner-label{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:.6rem}
+.partner-name{font-size:1rem;font-weight:400;color:var(--tp);margin-bottom:.5rem;transition:color .4s}
+.partner-body{font-size:.9rem;font-weight:300;line-height:1.75;color:var(--ts);transition:color .4s}
+/* CTA */
+.section-cta{text-align:center;position:relative;overflow:hidden}
+.section-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,var(--amber-glow) 0%,transparent 65%);pointer-events:none}
+.cta-word{font-size:clamp(2.5rem,5vw,5rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem;color:var(--tp);transition:color .4s}
+.cta-word em{font-style:italic;color:var(--amber)}
+.cta-sub{font-size:1.05rem;font-weight:300;line-height:1.8;color:var(--ts);max-width:44ch;margin:0 auto 1rem;transition:color .4s}
+.cta-note{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;color:var(--amber);max-width:44ch;margin:0 auto 2.5rem;font-style:italic;transition:color .4s}
+.cta-group{display:flex;gap:1.5rem;justify-content:center;align-items:center;flex-wrap:wrap}
+footer{padding:1.8rem clamp(2rem,7vw,7rem);border-top:1px solid var(--rul);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-size:.88rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--tm)}
+.footer-note{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);opacity:.6}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.5;transition:opacity .2s}
+.footer-links a:hover{opacity:1}
+@media(max-width:700px){.hnav-links{gap:1.2rem}footer{flex-direction:column;text-align:center}.ps{bottom:1rem;right:1rem}}
+/* MOBILE FIXES */
+@media(max-width:480px){
+  /* Nav: wrap to two lines on very small screens */
+  .hnav{flex-wrap:wrap;gap:.5rem;padding:1rem}
+  .hnav-links{gap:.8rem}
+  /* Hero: reduce min-height, ensure text readable over image */
+  .hero{min-height:70vh}
+  /* Mission block: remove negative margins on mobile */
+  .mission-block > div:first-child{margin-left:0!important;margin-right:0!important;border-radius:0}
+  /* System cluster: 3 cards stack to 1 col (already handled at 700px) */
+  /* Service cards: ensure no overflow */
+  .service-grid{grid-template-columns:1fr}
+  /* Partner card wrapping */
+  .partner-card{padding:1.2rem}
+  /* CTA group stack */
+  .cta-group{flex-direction:column;align-items:stretch;text-align:center}
+  .btn-p,.btn-g{text-align:center;justify-content:center}
+  /* Bio grid */
+  .bio-grid{grid-template-columns:1fr}
+  /* Lineage rows: allow wrapping on very narrow screens */
+  .tradition-row{flex-direction:column;gap:.4rem}
+  .tradition-name{min-width:unset}
+}
+@media(max-width:375px){
+  /* Smallest common phone - iPhone SE */
+  .hero-headline{font-size:2.4rem}
+  .hnav-links a{font-size:.58rem;letter-spacing:.08em}
+  .wordmark-name{font-size:.88rem}
+}
+.toggle-btn{width:100%;background:transparent;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:.6rem 0 0;margin-top:.8rem;border-top:1px solid var(--amber-dim)}
+.toggle-lbl{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.6;transition:opacity .2s}
+.toggle-btn:hover .toggle-lbl{opacity:1}
+.toggle-icon{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--amber);transition:transform .3s;display:inline-block;width:16px;text-align:center}
+.toggle-btn.open .toggle-icon{transform:rotate(45deg)}
+.toggle-body{display:none;padding-top:.8rem}
+.toggle-body.open{display:block}
 </style>
 </head>
-<body class="p-light">
-<div class="ps"><p class="ps-lbl">Theme</p><div class="ps-row">
-  <button class="ps-dot" data-p="dark"></button><button class="ps-dot" data-p="warm"></button>
-  <button class="ps-dot" data-p="slate"></button><button class="ps-dot" data-p="forest"></button>
-  <button class="ps-dot on" data-p="light"></button>
-</div></div>
-<canvas id="mc"></canvas>
+<body>
+<nav class="hnav" id="hnav"><a href="index.html" class="wordmark"><svg class="wordmark-glyph" viewBox="0 0 28 28" fill="none">
+      <circle cx="14" cy="14" r="2.2" fill="var(--amber)" opacity=".9"></circle>
+      <line x1="14" y1="11.8" x2="14" y2="3" stroke="var(--amber)" stroke-width=".8" opacity=".55"></line>
+      <line x1="14" y1="16.2" x2="14" y2="25" stroke="var(--amber)" stroke-width=".8" opacity=".35"></line>
+      <line x1="11.8" y1="14" x2="3" y2="14" stroke="var(--amber)" stroke-width=".8" opacity=".45"></line>
+      <line x1="16.2" y1="14" x2="25" y2="14" stroke="var(--amber)" stroke-width=".8" opacity=".45"></line>
+      <line x1="12.4" y1="12.4" x2="5.5" y2="5.5" stroke="var(--amber)" stroke-width=".8" opacity=".3"></line>
+      <line x1="15.6" y1="15.6" x2="22.5" y2="22.5" stroke="var(--amber)" stroke-width=".8" opacity=".3"></line>
+      <circle cx="14" cy="3" r="1.1" fill="var(--amber)" opacity=".4"></circle>
+      <circle cx="25" cy="14" r="1.1" fill="var(--amber)" opacity=".35"></circle>
+    </svg><span class="wordmark-name">Limicelia</span></a><ul class="hnav-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="approach.html" class="active">Our Approach</a></li><li><a href="commons-model.html">Our Model</a></li><li><a href="bios.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
 
-<nav class="hnav" id="hnav">
-  <div class="wordmark">
-    <svg class="wordmark-glyph" viewBox="0 0 28 28" fill="none">
-      <circle cx="14" cy="14" r="2.2" fill="var(--amber)" opacity=".9"/>
-      <line x1="14" y1="11.8" x2="14" y2="3" stroke="var(--amber)" stroke-width=".8" opacity=".55"/>
-      <line x1="14" y1="16.2" x2="14" y2="25" stroke="var(--amber)" stroke-width=".8" opacity=".35"/>
-      <line x1="11.8" y1="14" x2="3" y2="14" stroke="var(--amber)" stroke-width=".8" opacity=".45"/>
-      <line x1="16.2" y1="14" x2="25" y2="14" stroke="var(--amber)" stroke-width=".8" opacity=".45"/>
-      <circle cx="14" cy="3" r="1.1" fill="var(--amber)" opacity=".4"/>
-    </svg>
-    <a href="index.html"><span class="wordmark-name">Limicelia</span></a>
-  </div>
-  <ul class="hnav-links" id="navlinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<section class="page-hero">
-  <p class="eyebrow">Limicelia · Our Approach</p>
-  <h1 class="reveal">How we work.<br><em>Why it holds.</em></h1>
-  <p class="hero-lede reveal rd1">The practice is not a methodology applied to situations. It's a way of being with an organization that changes what becomes possible. This page describes how we work, where the practice comes from, and what we hold ourselves accountable to.</p>
+<section style="position:relative;z-index:2;padding:clamp(5rem,10vw,9rem) clamp(2rem,7vw,7rem) clamp(3rem,6vw,6rem)">
+  <p class="reveal" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);opacity:.8;margin-bottom:1.6rem">Limicelia · Our Approach</p>
+  <h1 class="reveal" style="font-size:clamp(2.8rem,5vw,4.5rem);font-weight:300;line-height:1.08;margin-bottom:2rem">The work beneath<br>the <em>presenting problem.</em></h1>
+  <p class="reveal rd1" style="font-size:clamp(1rem,1.2vw,1.15rem);color:var(--ts);max-width:54ch;line-height:1.78">Most consulting addresses the surface. We start at the root and work upward. What keeps repeating isn't the problem — it's the structure underneath it.</p>
 </section>
-
-<div class="divider"></div>
-
-<!-- THE ARC -->
-<section class="content-section pad">
-  <div class="sec-label reveal"><span class="sec-num">01 /</span> The engagement arc</div>
-  <h2 class="sec-title reveal" style="margin-bottom:1.5rem">Every engagement<br><em>follows the same arc.</em></h2>
-  <p class="body-text reveal rd1" style="max-width:58ch;margin-bottom:2rem">What changes is what the arc surfaces — not the process itself. These phases rarely proceed in a straight line. They loop, deepen, and sometimes restart from a more honest beginning.</p>
-
-  <div class="reveal rd2" style="max-width:60ch">
-    <div class="arc-step">
-      <span class="arc-num">01</span>
-      <div><p class="arc-name">Discovery</p><p class="arc-body">Not validating leadership's interpretation of the situation. Hearing what's actually true — from the people closest to the work, before the people with the most authority. Mapping where energy and capacity are being lost.</p></div>
+<hr style="height:1px;background:var(--rul);border:none;position:relative;z-index:2">
+<section style="padding:clamp(4rem,7vw,7rem) clamp(2rem,7vw,7rem);position:relative;z-index:2">
+  <p class="reveal" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);opacity:.8;margin-bottom:2.5rem">01 / How we work</p>
+  <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.12;margin-bottom:1.5rem">We start from<br><em>where you are.</em></h2>
+  <p class="reveal rd1" style="font-size:clamp(1rem,1.1vw,1.05rem);color:var(--ts);max-width:58ch;line-height:1.78;margin-bottom:1.5rem">Every engagement begins with a genuine conversation about what's happening — not a needs assessment, not a sales call. The work finds its shape from there. Depending on what the situation calls for, we might be working inside an organization, building something between organizations, or developing the people doing the work. Often all three at once.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--rul);margin:2rem 0" class="reveal rd1">
+    <div style="background:var(--ink);padding:1.8rem 1.6rem">
+      <p style="font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem">Surface</p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.72;font-style:italic">"We need a strategic plan." "We need a retreat." "We need better governance."</p>
+      <p style="font-size:.82rem;color:var(--tm);line-height:1.6;margin-top:.5rem">The requests that bring people to our door. Always a valid entry point.</p>
     </div>
-    <div class="arc-step">
-      <span class="arc-num">02</span>
-      <div><p class="arc-name">Deep Listening</p><p class="arc-body">Frontline workers before leadership. Separate before joint — each voice needs to be heard without the other present first. The separation is not procedural. It's what makes genuine contact possible later.</p></div>
+    <div style="background:var(--ink);padding:1.8rem 1.6rem">
+      <p style="font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem">Patterns</p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.72">Decisions that don't stick. Meetings that drain instead of build. The same conflicts recurring. Good people leaving quietly.</p>
     </div>
-    <div class="arc-step">
-      <span class="arc-num">03</span>
-      <div><p class="arc-name">Honest Diagnosis</p><p class="arc-body">Naming what's actually broken, not the softened version. Naming what's working too — both matter. Structure produces behavior. What the organization is experiencing is not random; it's the predictable output of the system it has built.</p></div>
+    <div style="background:var(--ink);padding:1.8rem 1.6rem">
+      <p style="font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem">Structure</p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.72">Who has voice and who doesn't. How information flows. What gets rewarded versus what gets said. Whose experience counts as data.</p>
     </div>
-    <div class="arc-step">
-      <span class="arc-num">04</span>
-      <div><p class="arc-name">Co-Design</p><p class="arc-body">The organization discovers its own path forward. We don't arrive with answers. The people who will inhabit any redesigned structure need to be part of designing it — otherwise it won't hold.</p></div>
-    </div>
-    <div class="arc-step">
-      <span class="arc-num">05</span>
-      <div><p class="arc-name">Accompaniment</p><p class="arc-body">Staying through the messy middle. Sustained presence — bi-weekly or monthly — holding accountability to agreements, navigating backsliding without collapse, noticing when the system is trying to return to what it knows. This phase is where most consulting ends and where accompaniment begins.</p></div>
-    </div>
-    <div class="arc-step">
-      <span class="arc-num">06</span>
-      <div><p class="arc-name">Harvest</p><p class="arc-body">What changed. What the organization is committing to. An internal memory document — not a funder report. A playbook for future transitions. Exit or deepening into longer-term presence. The goal is always to leave capacity, not dependency.</p></div>
+    <div style="background:var(--ink);padding:1.8rem 1.6rem">
+      <p style="font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem">Root</p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.72">The gap between espoused values and lived practice. Power arrangements no one names. The stories the system tells about itself.</p>
     </div>
   </div>
 </section>
-
-<div class="divider"></div>
-
-<!-- WHAT WE BELIEVE -->
-<section class="content-section alt pad">
-  <div class="sec-label reveal"><span class="sec-num">02 /</span> What we believe</div>
-  <h2 class="sec-title reveal" style="margin-bottom:1.5rem">The positions<br><em>we hold.</em></h2>
-
-  <div class="reveal rd1" style="max-width:60ch">
-    <div class="principle-row">
-      <span class="principle-num">01</span>
-      <p class="principle-text"><strong>Organizations are not broken.</strong> They are producing exactly what their structure was designed to produce. The question is never "how do we fix this?" — it's "what is this structure making inevitable, and what would we need to change to make something different possible?"</p>
+<hr style="height:1px;background:var(--rul);border:none;position:relative;z-index:2">
+<section style="padding:clamp(4rem,7vw,7rem) clamp(2rem,7vw,7rem);position:relative;z-index:2">
+  <p class="reveal" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);opacity:.8;margin-bottom:2.5rem">02 / How we hold the work</p>
+  <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.12;margin-bottom:1.5rem">The arc that runs<br>through <em>every engagement.</em></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem" class="reveal rd1">
+    <div>
+      <p class="reveal rd1" style="font-size:clamp(1rem,1.1vw,1.05rem);color:var(--ts);max-width:100%;line-height:1.78;margin-bottom:1.5rem">Every engagement follows the same arc: we listen from the frontline up before we speak with leadership. We name what we find honestly — what's working and what the structure is producing that no one wants to name. We stay through the co-design and the rebuilding, not just the diagnosis. The goal is always to leave capacity, not dependency.</p>
+      <p class="reveal rd1" style="font-size:clamp(1rem,1.1vw,1.05rem);color:var(--ts);max-width:100%;line-height:1.78;margin-bottom:1.5rem">The stewards' own practice — contemplative, relational, across years of working inside organizations at moments of genuine difficulty — is not incidental to this. It is what makes accompaniment possible. You cannot guide someone through territory you have not traversed.</p>
     </div>
-    <div class="principle-row">
-      <span class="principle-num">02</span>
-      <p class="principle-text"><strong>Transformation cannot be implemented from the outside.</strong> It can only be accompanied — supported to become more legible to itself. The timeline of transformation is the organization's own timeline, not a project plan.</p>
+    <div>
+      <div style="background:var(--sur);border:1px solid var(--rul);padding:1.8rem">
+        <p style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem">The six-phase arc</p>
+        <ol style="list-style:none;padding:0;counter-reset:arc">
+          <li style="counter-increment:arc;display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--rul);font-size:.88rem;color:var(--ts)"><span style="font-family:'DM Mono',monospace;font-size:.55rem;color:var(--amber);padding-top:.1rem;min-width:20px">01</span><div><strong style="color:var(--tp);font-weight:400">Discovery</strong> — Hearing what's actually true, not validating the existing view</div></li>
+          <li style="counter-increment:arc;display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--rul);font-size:.88rem;color:var(--ts)"><span style="font-family:'DM Mono',monospace;font-size:.55rem;color:var(--amber);padding-top:.1rem;min-width:20px">02</span><div><strong style="color:var(--tp);font-weight:400">Deep Listening</strong> — Frontline before leadership. Each voice heard without the other present</div></li>
+          <li style="counter-increment:arc;display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--rul);font-size:.88rem;color:var(--ts)"><span style="font-family:'DM Mono',monospace;font-size:.55rem;color:var(--amber);padding-top:.1rem;min-width:20px">03</span><div><strong style="color:var(--tp);font-weight:400">Honest Diagnosis</strong> — Naming what's broken and what's working. Structure produces behavior</div></li>
+          <li style="counter-increment:arc;display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--rul);font-size:.88rem;color:var(--ts)"><span style="font-family:'DM Mono',monospace;font-size:.55rem;color:var(--amber);padding-top:.1rem;min-width:20px">04</span><div><strong style="color:var(--tp);font-weight:400">Co-Design</strong> — Frontline and leadership redesign together. No imported answers</div></li>
+          <li style="counter-increment:arc;display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--rul);font-size:.88rem;color:var(--ts)"><span style="font-family:'DM Mono',monospace;font-size:.55rem;color:var(--amber);padding-top:.1rem;min-width:20px">05</span><div><strong style="color:var(--tp);font-weight:400">Accompaniment</strong> — Staying through the messy middle. Navigating backsliding without collapse</div></li>
+          <li style="counter-increment:arc;display:flex;gap:.8rem;padding:.5rem 0;font-size:.88rem;color:var(--ts)"><span style="font-family:'DM Mono',monospace;font-size:.55rem;color:var(--amber);padding-top:.1rem;min-width:20px">06</span><div><strong style="color:var(--tp);font-weight:400">Harvest</strong> — What changed. What we commit to. A playbook the organization owns</div></li>
+        </ol>
+      </div>
     </div>
-    <div class="principle-row">
-      <span class="principle-num">03</span>
-      <p class="principle-text"><strong>The stewards' own practice is not incidental to the work.</strong> You cannot accompany an organization through territory you haven't genuinely traversed. The depth of the accompaniment is inseparable from the depth of the accompanier's practice.</p>
+  </div>
+  <div style="margin-top:2rem;padding:1.5rem 1.8rem;border:1px solid var(--rul)" class="reveal rd2">
+    <p style="font-size:.92rem;color:var(--ts);line-height:1.75">We operate as a nonprofit practice. Consulting revenue funds gift-based community offerings that carry no fee. We price on a sliding scale based on what an organization can sustain. Fees are discussed after we understand what the situation calls for — say early if budget is a real constraint.</p>
+  </div>
+</section>
+<hr style="height:1px;background:var(--rul);border:none;position:relative;z-index:2">
+<section style="padding:clamp(4rem,7vw,7rem) clamp(2rem,7vw,7rem);position:relative;z-index:2">
+  <p class="reveal" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);opacity:.8;margin-bottom:2.5rem">03 / Lineage</p>
+  <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.12;margin-bottom:1.5rem">We stand on<br><em>the shoulders of traditions.</em></h2>
+  <p class="reveal rd1" style="font-size:clamp(1rem,1.1vw,1.05rem);color:var(--ts);max-width:58ch;line-height:1.78;margin-bottom:1.5rem">These are the methodologies, practices, and lineages that inform how we work. Not as a credential list — as an honest account of where our thinking comes from and the communities of practice we're in relationship with.</p>
+  <div style="margin-top:1rem" class="reveal rd1">
+    <div style="display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--rul);align-items:start">
+      <p style="font-size:1rem;font-weight:300"><a href="https://www.artofhosting.org/" target="_blank" style="color:var(--tp);border-bottom:1px solid var(--amber-dim)">Art of Hosting</a></p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.75">A living network of practices for hosting conversations that matter — including World Café, Open Space Technology, and Circle Practice. artofhosting.org</p>
     </div>
-    <div class="principle-row">
-      <span class="principle-num">04</span>
-      <p class="principle-text"><strong>We are accountable to the whole system, not just the buyer.</strong> The person who signs the contract has expectations. Our accountability includes those expectations and extends beyond them — to what is actually happening in the organization, including what the sponsor would prefer not to name.</p>
+    <div style="display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--rul);align-items:start">
+      <p style="font-size:1rem;font-weight:300"><a href="https://www.sociocracy.info/" target="_blank" style="color:var(--tp);border-bottom:1px solid var(--amber-dim)">Sociocracy</a></p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.75"><em>Socius</em> (Latin: companion) + <em>kratia</em> (Greek: rule) — governance by those in relationship with each other. Developed by Gerard Endenburg in the Netherlands in the 1970s, drawing from cybernetics, systems theory, and Quaker process.</p>
     </div>
-    <div class="principle-row">
-      <span class="principle-num">05</span>
-      <p class="principle-text"><strong>We will tell you when conditions aren't right.</strong> And we will walk away from an engagement rather than deliver something that looks like transformation but isn't. This is not a marketing position. It describes what has happened. It will happen again.</p>
+    <div style="display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--rul);align-items:start">
+      <p style="font-size:1rem;font-weight:300"><a href="https://systemsconvening.net/" target="_blank" style="color:var(--tp);border-bottom:1px solid var(--amber-dim)">Systems Convening</a></p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.75">A role and a practice: nurturing learning and connection across the boundaries of a landscape. Etienne and Beverly Wenger-Trayner. systemsconvening.net</p>
     </div>
-    <div class="principle-row">
-      <span class="principle-num">06</span>
-      <p class="principle-text"><strong>We do not mistake accompaniment for liberation.</strong> Inside-system work can reproduce the system. That risk is real in every engagement we take. The question is not whether to engage but how to stay honest about what is and isn't changing — including when the answer is uncomfortable for us.</p>
+    <div style="display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--rul);align-items:start">
+      <p style="font-size:1rem;font-weight:300"><a href="https://warmdatalab.net/" target="_blank" style="color:var(--tp);border-bottom:1px solid var(--amber-dim)">Warm Data</a></p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.75">Transcontextual information about the interrelationships that integrate a complex system. International Bateson Institute / Nora Bateson. warmdatalab.net</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--rul);align-items:start">
+      <p style="font-size:1rem;font-weight:300">Deep Democracy</p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.75">Arnold Mindell's process work — attending to the voices at the margins of a system, the ones not speaking in the meeting but shaping everything. The work is with what a group is avoiding, not only with what it is saying.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--rul);align-items:start">
+      <p style="font-size:1rem;font-weight:300">Popular Education</p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.75">Paulo Freire and the tradition of learning that starts from people's own experience and context. The knowledge is already in the room. The work is creating conditions for it to become usable.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;padding:1.2rem 0;align-items:start">
+      <p style="font-size:1rem;font-weight:300">Wisdom &amp; contemplative traditions</p>
+      <p style="font-size:.88rem;color:var(--ts);line-height:1.75">Across many lineages — including Vedic, somatic, and contemplative practice traditions — the quality of a guide's attention is not incidental to the work. It is the work. The stewards' own ongoing practice is how this finds its way into every engagement.</p>
     </div>
   </div>
 </section>
-
-<div class="divider"></div>
-
-<!-- LINEAGE IN DEPTH -->
-<section class="content-section pad">
-  <div class="sec-label reveal"><span class="sec-num">03 /</span> Full lineage</div>
-  <h2 class="sec-title reveal" style="margin-bottom:1rem">Where this practice<br><em>comes from.</em></h2>
-  <p class="body-text reveal rd1" style="max-width:58ch;margin-bottom:2rem">Attribution is an act of integrity. Ideas travel without their origins in this field. We name ours because knowing where practice comes from helps you decide whether to trust it — and keeps us honest about what we've learned versus what we've invented.</p>
-
-  <div class="reveal rd2" style="max-width:64ch">
-
-    <div class="tradition-block">
-      <h3 class="trad-name">Sociocracy (Consent-based Governance)</h3>
-      <p class="trad-origin">Gerard Endenburg · 1970s Netherlands · Developed as S3 by James Priest and Bernhard Bockelbrink</p>
-      <p class="trad-use">A governance technology — how organizations make decisions, hold roles, and distribute authority over time. Not about convening or facilitation; about ongoing organizational structure. We draw from it in Organizational Health & Governance work when redesigning decision-making systems.</p>
-      <p class="trad-note">Sociocracy is specifically not what "Systems Convening" means. The two are complementary — a systems convener might introduce sociocratic governance within a cooperative network — but they operate at different levels.</p>
-    </div>
-
-    <div class="tradition-block">
-      <h3 class="trad-name">Art of Hosting</h3>
-      <p class="trad-origin">Christina Baldwin, Ann Linnea, Harrison Owen, Juanita Brown, David Isaacs · developed globally through practice since the 1990s</p>
-      <p class="trad-use">A gathering technology and facilitation philosophy — World Café, Open Space Technology, Circle Practice, Pro Action Café. Designed to activate collective intelligence within specific convenings. We use it as one methodology among several within Systems Convening work and team retreats.</p>
-      <p class="trad-note">Art of Hosting is a tool Limicelia uses within convenings — not a synonym for Systems Convening. A systems convener may host an Art of Hosting gathering, but the convening work extends far beyond any single gathering.</p>
-    </div>
-
-    <div class="tradition-block">
-      <h3 class="trad-name">Warm Data</h3>
-      <p class="trad-origin">Nora Bateson · International Bateson Institute · 2017–present</p>
-      <p class="trad-use">A methodology for surfacing the relationships and contexts that conventional data analysis misses. Grounded in Gregory Bateson's systems epistemology and Nora Bateson's concept of Symmathesy — mutual learning across living systems. Warm Data Labs create conditions for groups to encounter the relational complexity of a situation they're embedded in. Nearly 1,000 Labs held globally including at Harvard, the EU Parliament, and with Microsoft's AI team.</p>
-      <p class="trad-note">BK is a certified Warm Data Host. Warm Data methodology is formally associated with the International Bateson Institute — we are practitioners of it, not its originators.</p>
-    </div>
-
-    <div class="tradition-block">
-      <h3 class="trad-name">Deep Democracy</h3>
-      <p class="trad-origin">Arnold Mindell · Process Work Institute · 1980s–present</p>
-      <p class="trad-use">Process-oriented psychology applied to groups and organizations. Attends to the voices at the margins of a system — the dissent, the silence, the emotion — as signals rather than noise. The group's difficult edges carry information the center doesn't have. We draw from it in conflict navigation work and team facilitation.</p>
-    </div>
-
-    <div class="tradition-block">
-      <h3 class="trad-name">Systems Convening</h3>
-      <p class="trad-origin">Etienne and Beverly Wenger-Trayner · <em>Systems Conveners</em> (2023)</p>
-      <p class="trad-use">The practice of holding learning and connection across organizational and community boundaries over time. A systems convener is not a facilitator of meetings — it's a sustained function of tending to a system's capacity to understand itself across the organizations and communities that compose it. The convener maintains relationships across boundaries, creates conditions for mutual learning, and holds the system's complexity without collapsing it into any single organization's agenda.</p>
-      <p class="trad-note">This is distinct from Sociocracy (governance within organizations) and Art of Hosting (facilitation of specific gatherings). Systems Convening is a role sustained across time and boundaries, not a methodology applied in sessions.</p>
-    </div>
-
-    <div class="tradition-block">
-      <h3 class="trad-name">Accompaniment</h3>
-      <p class="trad-origin">Liberation theology · Gustavo Gutiérrez · Paul Farmer / Partners in Health · adapted for organizational contexts</p>
-      <p class="trad-use">Walking alongside rather than serving from above. In its original theological and global health context, accompaniment meant being accountable to the people being accompanied rather than to external definitions of success, and refusing to leave when things became difficult or unprofitable. We use this term because it accurately describes what we do — and we hold ourselves to the standard it implies: we stay when it's hard, and we tell the truth when what's happening isn't what was hoped.</p>
-    </div>
-
-    <div class="tradition-block">
-      <h3 class="trad-name">Generative Somatics</h3>
-      <p class="trad-origin">Staci Haines · generative somatics · rooted in Rolfing, aikido, and social justice organizing</p>
-      <p class="trad-use">The body as a site of transformation — not just the mind. Organizational culture lives in bodies as much as in documents and structures. The patterns of how people hold themselves under pressure, how they respond to conflict, how they physically occupy authority — these are somatic realities that cannot be changed through strategy alone. Carol's facilitation practice draws from this tradition in experiential learning design.</p>
-    </div>
-
-  </div>
+<hr style="height:1px;background:var(--rul);border:none;position:relative;z-index:2">
+<section style="padding:clamp(4rem,7vw,7rem) clamp(2rem,7vw,7rem);position:relative;z-index:2">
+  <h2 class="reveal" style="font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.12;margin-bottom:1.5rem">Start with<br>a <em>conversation.</em></h2>
+  <p class="reveal rd1" style="font-size:clamp(1rem,1.1vw,1.05rem);color:var(--ts);max-width:48ch;line-height:1.78;margin-bottom:1.5rem">Tell us what's happening. We'll tell you honestly whether it's something we can help with.</p>
+  <a href="contact.html" class="reveal rd2" style="display:inline-flex;align-items:center;gap:.7rem;font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tp);background:var(--amber);padding:.7rem 1.6rem">Begin a conversation</a>
 </section>
 
-<div class="divider"></div>
-
-<!-- WHAT WE DON'T DO -->
-<section class="content-section alt pad">
-  <div class="sec-label reveal"><span class="sec-num">04 /</span> What we don't do</div>
-  <h2 class="sec-title reveal" style="margin-bottom:1.2rem">The honest<br><em>limits.</em></h2>
-  <div class="prose reveal rd1">
-    <p>We don't do fundraising consulting, grant writing, financial audits, legal incorporation, or software development. We don't arrive with answers. We don't do one-day trainings disconnected from a longer arc. We don't provide diversity dashboards or engagement surveys as a substitute for genuine listening.</p>
-    <p>If you need a deliverable that doesn't require organizational discomfort, we're not the right fit — and we'll say so in the first conversation. We don't promise transformation. We work on the conditions that make it possible.</p>
+<footer style="padding:2rem clamp(2rem,7vw,7rem);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--rul);position:relative;z-index:2"><span style="font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tm)">Limicelia · Est. 2026<!-- · Fiscally sponsored by ISI 501(c)(3) --></span><ul style="display:flex;gap:2rem;list-style:none"><li><a href="index.html" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm)">Home</a></li><li><a href="services.html" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm)">Services</a></li><li><a href="approach.html" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm)">Our Approach</a></li><li><a href="commons-model.html" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm)">Our Model</a></li><li><a href="bios.html" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm)">About</a></li><li><a href="contact.html" style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm)">Contact</a></li></ul></footer>
+<div class="ps">
+  <p class="ps-lbl">Theme</p>
+  <div class="ps-row">
+    <button class="ps-dot on" data-p="dark" title="Dark"></button>
+    <button class="ps-dot" data-p="warm" title="Warm"></button>
+    <button class="ps-dot" data-p="slate" title="Slate"></button>
+    <button class="ps-dot" data-p="forest" title="Forest"></button>
+    <button class="ps-dot" data-p="light" title="Light"></button>
   </div>
-  <div style="margin-top:2rem" class="reveal rd2">
-    <a href="index.html#contact" class="btn-p">Begin a conversation</a>
-    <span style="display:inline-block;width:1.5rem"></span>
-    <a href="services.html" class="btn-g">See our services</a>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- STRUCTURE -->
-<section class="content-section pad">
-  <div class="sec-label reveal"><span class="sec-num">05 /</span> Structure &amp; access</div>
-  <h2 class="sec-title reveal" style="margin-bottom:1rem">How this practice<br><em>is held.</em></h2>
-  <div class="prose reveal rd1">
-    <p>Limicelia operates as a nonprofit practice — not for the purpose of accumulation, but because the work is more honest when it isn't organized around extraction. Consulting revenue funds community offerings that carry no fee: open-access Warm Data Labs, commons-oriented practice spaces, and the broader field-building work of <strong>The Present of Work</strong> — a translocal project rethinking how work, workers, and workplaces can be organized around human aliveness.</p>
-    <p>We price on a sliding scale based on what an organization can sustain — not what the market charges for comparable work. Organizations with larger budgets pay rates that make access possible for organizations with smaller ones. This mirrors the cooperative economics we bring into client spaces: those with more resources carry some of the weight for those with less.</p>
-    <p>Fees are discussed in the first conversation, after we understand what the situation actually calls for. If budget is a real constraint, say so early — it changes the scope conversation, not whether we have it.</p>
-  </div>
-</section>
-
-<footer>
-  <span class="footer-logo">Limicelia</span>
-  <div class="footer-links">
-    <a href="services.html">Services</a>
-  </div>
-  <span class="footer-note">Nonprofit practice · Est. 2026</span>
-</footer>
-
+</div>
 <script>
-(function(){
-  var bd=document.body,dots=document.querySelectorAll('.ps-dot'),canvas=document.getElementById('mc'),ctx=canvas.getContext('2d');
-  var W,H,nodes=[],edges=[],frame=0,rgb=[201,145,74];
-  var PAL={dark:[201,145,74],warm:[192,128,60],slate:[126,170,191],forest:[143,175,120],light:[150,96,28]};
-  function tp(){var h=new Date().getHours();if(h>=5&&h<8)return'warm';if(h>=8&&h<13)return'light';if(h>=13&&h<17)return'slate';if(h>=17&&h<20)return'forest';return'dark';}
-  function sp(p){bd.classList.remove('p-warm','p-slate','p-forest','p-light');if(p!=='dark')bd.classList.add('p-'+p);dots.forEach(function(d){d.classList.toggle('on',d.dataset.p===p);});rgb=PAL[p]||PAL.dark;}
-  dots.forEach(function(d){d.addEventListener('click',function(){sp(d.dataset.p);try{sessionStorage.setItem('lim-manual',d.dataset.p);}catch(e){}});});
-  var m=null;try{m=sessionStorage.getItem('lim-manual');}catch(e){}sp(m||tp());
-  setInterval(function(){var mn=null;try{mn=sessionStorage.getItem('lim-manual');}catch(e){}if(!mn)sp(tp());},300000);
-  function be(){edges=[];var mx=130;for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){var dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<mx)edges.push([i,j,d,mx]);}}
-  function ini(){nodes=[];edges=[];var n=Math.floor(W*H/28000);for(var i=0;i<n;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.09,r:Math.random()*1.2+.3});be();}
-  function rsz(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight*3;ini();}
-  function drw(){ctx.clearRect(0,0,W,H);var r=rgb[0],g=rgb[1],b=rgb[2];for(var e=0;e<edges.length;e++){var a=(1-edges[e][2]/edges[e][3])*.18;ctx.strokeStyle='rgba('+r+','+g+','+b+','+a+')';ctx.lineWidth=(1-edges[e][2]/edges[e][3])*.6;ctx.beginPath();ctx.moveTo(nodes[edges[e][0]].x,nodes[edges[e][0]].y);ctx.lineTo(nodes[edges[e][1]].x,nodes[edges[e][1]].y);ctx.stroke();}for(var ni=0;ni<nodes.length;ni++){ctx.fillStyle='rgba('+r+','+g+','+b+',.32)';ctx.beginPath();ctx.arc(nodes[ni].x,nodes[ni].y,nodes[ni].r,0,Math.PI*2);ctx.fill();}}
-  function tk(){for(var ni=0;ni<nodes.length;ni++){nodes[ni].x+=nodes[ni].vx;nodes[ni].y+=nodes[ni].vy;if(nodes[ni].x<0||nodes[ni].x>W)nodes[ni].vx*=-1;if(nodes[ni].y<0||nodes[ni].y>H)nodes[ni].vy*=-1;}}
-  function lp(){tk();if(frame%4===0)be();drw();frame++;requestAnimationFrame(lp);}
-  window.addEventListener('resize',rsz);rsz();lp();
-  var obs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.1});
-  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
-  var nav=document.getElementById('hnav');window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40);});
-})();
-function toggleNav(){var h=document.getElementById('hamburger');var n=document.getElementById('navlinks');h.classList.toggle('open');n.classList.toggle('open');}
+const nav=document.getElementById("hnav");
+if(nav)window.addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40));
+document.querySelectorAll(".ps-dot").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".ps-dot").forEach(b=>b.classList.remove("on"));
+    btn.classList.add("on");
+    const p=btn.dataset.p;
+    document.body.className=p==="dark"?"":"p-"+p;
+  });
+});
+document.querySelectorAll(".reveal").forEach(el=>{
+  new IntersectionObserver(([e])=>{if(e.isIntersecting)el.classList.add("visible")},{threshold:.1}).observe(el);
+});
+document.querySelectorAll(".accordion-trigger").forEach(btn=>{
+  btn.addEventListener("click",()=>btn.closest(".accordion-card").classList.toggle("open"));
+});
 </script>
 </body>
 </html>
