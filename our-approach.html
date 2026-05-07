@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Approach — Limicelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── PALETTES ─────────────────────────── */
+:root{
+  --ink:#0e0d0a;--parchment:#f2ead8;--amber:#c9914a;
+  --amber-glow:rgba(201,145,74,.15);--amber-dim:rgba(201,145,74,.4);
+  --soil:#1a1710;--spore:rgba(242,234,216,.06);
+  --tp:#f2ead8;--ts:rgba(242,234,216,.75);--tm:rgba(242,234,216,.48);
+  --sur:#1c1a15;--rul:rgba(242,234,216,.1);--ca:.32;
+}
+body.p-warm{--ink:#221b12;--parchment:#f6edd8;--amber:#c0803c;--amber-glow:rgba(192,128,60,.18);--amber-dim:rgba(192,128,60,.45);--soil:#302516;--spore:rgba(246,237,216,.07);--tp:#f6edd8;--ts:rgba(246,237,216,.78);--tm:rgba(246,237,216,.48);--sur:#302516;--rul:rgba(246,237,216,.1);--ca:.22}
+body.p-slate{--ink:#131820;--parchment:#dce6f0;--amber:#7eaabf;--amber-glow:rgba(126,170,191,.15);--amber-dim:rgba(126,170,191,.4);--soil:#1a2230;--spore:rgba(220,230,240,.05);--tp:#dce6f0;--ts:rgba(220,230,240,.75);--tm:rgba(220,230,240,.45);--sur:#1a2230;--rul:rgba(220,230,240,.1);--ca:.28}
+body.p-forest{--ink:#0d1510;--parchment:#d8ecd8;--amber:#8faf78;--amber-glow:rgba(143,175,120,.15);--amber-dim:rgba(143,175,120,.4);--soil:#141f16;--spore:rgba(216,236,216,.05);--tp:#d8ecd8;--ts:rgba(216,236,216,.75);--tm:rgba(216,236,216,.45);--sur:#141f16;--rul:rgba(216,236,216,.1);--ca:.25}
+body.p-light{--ink:#f5f0e8;--parchment:#1e1a14;--amber:#96601c;--amber-glow:rgba(150,96,28,.1);--amber-dim:rgba(150,96,28,.35);--soil:#ede6d6;--spore:rgba(30,26,20,.04);--tp:#1e1a14;--ts:rgba(30,26,20,.72);--tm:rgba(30,26,20,.45);--sur:#ede6d6;--rul:rgba(30,26,20,.1);--ca:.1}
+
+/* ─── BASE ─────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--tp);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;transition:background .5s,color .5s;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+
+/* ─── PALETTE SWITCHER ─────────────────── */
+.ps{position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem}
+.ps-lbl{font-family:'DM Mono',monospace;font-size:.46rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);transition:color .4s}
+.ps-row{display:flex;gap:.35rem}
+.ps-dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:border-color .2s,transform .2s}
+.ps-dot:hover{transform:scale(1.2)}
+.ps-dot.on{border-color:var(--amber)}
+.ps-dot[data-p="dark"] {background:#0e0d0a;box-shadow:0 0 0 1px rgba(201,145,74,.3)}
+.ps-dot[data-p="warm"] {background:#221b12;box-shadow:0 0 0 1px rgba(192,128,60,.3)}
+.ps-dot[data-p="slate"]{background:#131820;box-shadow:0 0 0 1px rgba(126,170,191,.3)}
+.ps-dot[data-p="forest"]{background:#0d1510;box-shadow:0 0 0 1px rgba(143,175,120,.3)}
+.ps-dot[data-p="light"]{background:#f5f0e8;box-shadow:0 0 0 1px rgba(30,26,20,.2)}
+
+/* ─── CANVAS ───────────────────────────── */
+#mc{position:fixed;inset:0;z-index:0;opacity:var(--ca);pointer-events:none;transition:opacity .5s}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.022;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section{position:relative;z-index:2}
+
+/* ─── WORDMARK ───────────────────────────── */
+.wordmark{display:inline-flex;align-items:center;gap:.9rem}
+.wordmark-glyph{width:28px;height:28px;flex-shrink:0}
+.wordmark-text{display:flex;flex-direction:column;gap:.2rem}
+.wordmark-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1rem,1.5vw,1.15rem);font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:var(--tp);line-height:1;transition:color .4s}
+
+/* ─── STICKY NAV ──────────────────────── */
+.hnav{position:sticky;top:0;z-index:100;background:var(--ink);transition:background .5s;display:flex;justify-content:space-between;align-items:center;padding:clamp(1rem,2vw,1.5rem) clamp(2rem,7vw,7rem)}
+.hnav::after{content:'';position:absolute;bottom:0;left:clamp(2rem,7vw,7rem);right:clamp(2rem,7vw,7rem);height:1px;background:var(--rul);opacity:0;transition:opacity .3s}
+.hnav.scrolled::after{opacity:1}
+.hnav-links{display:flex;gap:2.5rem;list-style:none}
+.hnav-links a{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);transition:color .3s}
+.hnav-links a:hover,.hnav-links a.active{color:var(--amber)}
+
+/* ─── SHARED ─────────────────────────────── */
+.pad{padding:clamp(3rem,6vh,5rem) clamp(2rem,7vw,7rem)}
+.pad-sm{padding:clamp(2rem,4vh,3rem) clamp(2rem,7vw,7rem)}
+.sec-label{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem;transition:color .4s}
+.sec-label::before{content:'';display:block;width:24px;height:1px;background:var(--amber);opacity:.6}
+.sec-num{opacity:.5;margin-right:.2rem}
+h2.sec-title{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;line-height:1.15;color:var(--tp);transition:color .4s}
+h2.sec-title em{font-style:italic;color:var(--amber);transition:color .4s}
+.body-text{font-size:1.05rem;font-weight:300;line-height:1.85;color:var(--ts);transition:color .4s}
+.body-text strong{color:var(--tp);font-weight:400}
+.divider{height:1px;background:var(--rul);margin:0 clamp(2rem,7vw,7rem);transition:background .4s}
+.btn-p{display:inline-block;padding:.85rem 2.2rem;border:1px solid var(--amber);color:var(--ink);background:var(--amber);font-family:'DM Mono',monospace;font-size:.7rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;transition:all .35s ease}
+.btn-p:hover{background:transparent;color:var(--amber)}
+.btn-g{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);display:inline-flex;align-items:center;gap:.6rem;transition:color .3s}
+.btn-g::after{content:'→';transition:transform .3s;display:inline-block}
+.btn-g:hover{color:var(--tp)}
+.btn-g:hover::after{transform:translateX(5px)}
+
+/* ─── PAGE HERO (subpages) ───────────── */
+.page-hero{padding:clamp(4rem,8vh,7rem) clamp(2rem,7vw,7rem) clamp(2.5rem,5vh,4rem);position:relative;z-index:2}
+.page-hero .eyebrow{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:2rem;transition:color .4s}
+.page-hero h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1.08;letter-spacing:-.02em;color:var(--tp);transition:color .4s;max-width:16ch}
+.page-hero h1 em{font-style:italic;color:var(--amber);transition:color .4s}
+.page-hero .hero-lede{font-size:clamp(1rem,1.5vw,1.15rem);font-weight:300;line-height:1.75;color:var(--ts);max-width:54ch;margin-top:1.8rem;border-left:2px solid var(--amber-dim);padding-left:1.4rem;transition:color .4s}
+
+/* ─── CONTENT SECTIONS ───────────────── */
+.content-section{transition:background .5s}
+.content-section.alt{background:var(--sur)}
+
+/* ─── DOMAIN CARDS ───────────────────── */
+.domain-list{display:flex;flex-direction:column;gap:1px;background:var(--rul);margin:2rem 0;transition:background .4s}
+.domain-card{background:var(--ink);padding:2rem 2.2rem;transition:background .4s}
+.domain-card:hover{background:var(--amber-glow)}
+.domain-card-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.7rem;gap:2rem}
+.domain-card-name{font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:400;color:var(--tp);transition:color .4s}
+.domain-card-name em{font-style:italic;color:var(--amber)}
+.domain-card-meta{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.6;white-space:nowrap}
+.domain-card-tags{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);opacity:.55;margin-bottom:.6rem}
+.domain-card-body{font-size:.95rem;font-weight:300;line-height:1.75;color:var(--ts);max-width:60ch;transition:color .4s}
+
+/* ─── TIER GRID ──────────────────────── */
+.tier-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rul);margin:2rem 0;transition:background .4s}
+.tier-card{background:var(--ink);padding:2rem;transition:background .4s}
+.tier-card:hover{background:var(--sur)}
+.tier-card.span{grid-column:1/-1}
+.tier-label{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);opacity:.7;margin-bottom:.6rem}
+.tier-name{font-size:1.15rem;font-weight:400;color:var(--tp);margin-bottom:.5rem;transition:color .4s}
+.tier-body{font-size:.92rem;font-weight:300;line-height:1.78;color:var(--ts);transition:color .4s}
+.tier-body em{font-style:italic;color:var(--amber)}
+
+/* ─── TRADITION ITEMS ────────────────── */
+.tradition-item{padding:1.3rem 1.5rem;border-left:2px solid var(--amber-dim);background:var(--spore);margin-bottom:.8rem;transition:border-color .4s}
+.tradition-item:hover{border-left-color:var(--amber)}
+.tradition-name{font-size:1rem;font-weight:400;color:var(--tp);margin-bottom:.3rem;transition:color .4s}
+.tradition-roots{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.08em;color:var(--amber);opacity:.6;margin-bottom:.5rem}
+.tradition-desc{font-size:.88rem;font-weight:300;line-height:1.7;color:var(--tm);transition:color .4s}
+
+/* ─── METHOD PILLS ───────────────────── */
+.method-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.method-pill{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .85rem;border:1px solid var(--rul);color:var(--tm);transition:all .3s}
+.method-pill:hover{border-color:var(--amber-dim);color:var(--ts);background:var(--amber-glow)}
+
+/* ─── FLYWHEEL / HIGHLIGHT ───────────── */
+.highlight-box{border:1px solid var(--rul);padding:1.8rem 2rem;background:var(--spore);margin:2rem 0;transition:border-color .4s}
+.highlight-box p{font-size:.95rem;font-weight:300;line-height:1.78;color:var(--ts)}
+.highlight-box strong{color:var(--tp);font-weight:400}
+
+/* ─── PRINCIPLES LIST ────────────────── */
+.principle-item{padding:1.2rem 0;border-bottom:1px solid var(--rul);transition:border-color .4s}
+.principle-item:first-child{border-top:1px solid var(--rul)}
+.principle-num{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.1em;color:var(--amber);opacity:.6;margin-bottom:.3rem}
+.principle-text{font-size:.98rem;font-weight:300;line-height:1.78;color:var(--ts);transition:color .4s}
+.principle-text strong{color:var(--tp);font-weight:400}
+
+/* ─── NETWORK CARDS ──────────────────── */
+.network-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rul);margin:2rem 0}
+.network-card{background:var(--ink);padding:1.6rem 1.8rem;transition:background .4s}
+.network-card:hover{background:var(--sur)}
+.network-card-name{font-size:1rem;font-weight:400;color:var(--tp);margin-bottom:.3rem}
+.network-card-desc{font-size:.88rem;font-weight:300;line-height:1.7;color:var(--tm)}
+
+/* ─── CTA ────────────────────────────── */
+.section-cta{text-align:center;position:relative;overflow:hidden}
+.section-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,var(--amber-glow) 0%,transparent 65%);pointer-events:none}
+.cta-word{font-size:clamp(2.5rem,5vw,5rem);font-weight:300;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.5rem;color:var(--tp);transition:color .4s}
+.cta-word em{font-style:italic;color:var(--amber);transition:color .4s}
+.cta-sub{font-size:1.05rem;font-weight:300;line-height:1.8;color:var(--ts);max-width:44ch;margin:0 auto 2.5rem;transition:color .4s}
+.cta-group{display:flex;gap:1.5rem;justify-content:center;align-items:center;flex-wrap:wrap}
+
+/* ─── FOOTER ─────────────────────────── */
+footer{padding:1.8rem clamp(2rem,7vw,7rem);border-top:1px solid var(--rul);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;flex-wrap:wrap;gap:1rem;transition:border-color .4s}
+.footer-logo{font-size:.88rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--tm);transition:color .4s}
+.footer-note{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tm);opacity:.6;transition:color .4s}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);opacity:.5;transition:opacity .2s}
+.footer-links a:hover{opacity:1}
+
+/* ─── ANIMATIONS ─────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .85s ease,transform .85s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.22s}.rd3{transition-delay:.36s}
+
+/* ─── RESPONSIVE ─────────────────────── */
+@media(max-width:1000px){
+  .tier-grid{grid-template-columns:1fr}
+  .network-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .hnav-links{gap:1.2rem}
+  footer{flex-direction:column;text-align:center}
+  .ps{bottom:1rem;right:1rem}
+}
+
+</style>
+</head>
+<body>
+
+<div class="ps">
+  <p class="ps-lbl">Theme</p>
+  <div class="ps-row">
+    <button class="ps-dot on" data-p="dark"   title="Dark"></button>
+    <button class="ps-dot"    data-p="warm"   title="Warm"></button>
+    <button class="ps-dot"    data-p="slate"  title="Slate"></button>
+    <button class="ps-dot"    data-p="forest" title="Forest"></button>
+    <button class="ps-dot"    data-p="light"  title="Light"></button>
+  </div>
+</div>
+<canvas id="mc"></canvas>
+
+<nav class="hnav">
+    <div class="wordmark">
+      <svg class="wordmark-glyph" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="14" r="2.2" fill="var(--amber)" opacity=".9"/>
+        <line x1="14" y1="11.8" x2="14"  y2="3"   stroke="var(--amber)" stroke-width=".8" opacity=".55"/>
+        <line x1="14" y1="16.2" x2="14"  y2="25"  stroke="var(--amber)" stroke-width=".8" opacity=".35"/>
+        <line x1="11.8" y1="14" x2="3"   y2="14"  stroke="var(--amber)" stroke-width=".8" opacity=".45"/>
+        <line x1="16.2" y1="14" x2="25"  y2="14"  stroke="var(--amber)" stroke-width=".8" opacity=".45"/>
+        <line x1="12.4" y1="12.4" x2="5.5" y2="5.5" stroke="var(--amber)" stroke-width=".8" opacity=".3"/>
+        <line x1="15.6" y1="15.6" x2="22.5" y2="22.5" stroke="var(--amber)" stroke-width=".8" opacity=".3"/>
+        <line x1="15.6" y1="12.4" x2="22.5" y2="5.5" stroke="var(--amber)" stroke-width=".8" opacity=".2"/>
+        <line x1="12.4" y1="15.6" x2="5.5" y2="22.5" stroke="var(--amber)" stroke-width=".8" opacity=".2"/>
+        <circle cx="14"  cy="3"   r="1.1" fill="var(--amber)" opacity=".4"/>
+        <circle cx="14"  cy="25"  r="1.1" fill="var(--amber)" opacity=".25"/>
+        <circle cx="3"   cy="14"  r="1.1" fill="var(--amber)" opacity=".35"/>
+        <circle cx="25"  cy="14"  r="1.1" fill="var(--amber)" opacity=".35"/>
+        <circle cx="5.5" cy="5.5" r=".9"  fill="var(--amber)" opacity=".22"/>
+        <circle cx="22.5" cy="22.5" r=".9" fill="var(--amber)" opacity=".22"/>
+      </svg>
+      <div class="wordmark-text">
+        <a href="index.html"><span class="wordmark-name">Limicelia</span></a>
+      </div>
+    </div>
+    <ul class="hnav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="our-approach.html" class="active">Our Approach</a></li>
+      <!-- Our Model hidden pending ISI analysis -->
+      <li><a href="index.html#bios">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+<section class="page-hero">
+  <p class="eyebrow">Limicelia · Our Approach</p>
+  <h1>Transformation doesn't happen <em>to</em> organizations.</h1>
+  <p class="hero-lede">It happens inside them — when structural, relational, and cultural conditions align. Our practice is rooted in traditions that have been shaping this work for decades. We name them because attribution matters.</p>
+</section>
+
+<div class="divider"></div>
+
+<section class="content-section pad" id="philosophy">
+  <p class="sec-label reveal"><span class="sec-num">01 /</span> Philosophy</p>
+  <h2 class="sec-title reveal" style="margin-bottom:1.4rem">Outer transformation<br>requires <em>inner ground.</em></h2>
+  <p class="body-text reveal rd1" style="max-width:58ch">Most organizational change work focuses on visible structures — the org chart, the decision-making process, the strategic plan. These matter. But they are downstream of something else: the relational field, the somatic climate, the stories the organization tells itself about what is possible.</p>
+  <p class="body-text reveal rd2" style="margin-top:.9rem;max-width:58ch">We work at both levels simultaneously. Structural redesign without inner work produces fragile change that reverses under pressure. Inner work without structural commitment produces insight without traction. <strong>Both, together, held over time</strong> — that is what produces transformation that lasts.</p>
+</section>
+
+<div class="divider"></div>
+
+<section class="content-section alt pad" id="traditions">
+  <p class="sec-label reveal"><span class="sec-num">02 /</span> Lineage &amp; traditions</p>
+  <h2 class="sec-title reveal" style="margin-bottom:1.4rem">Six traditions.<br><em>Carried inside the practitioner.</em></h2>
+  <p class="body-text reveal rd1" style="max-width:58ch;margin-bottom:2rem">These aren't frameworks applied from outside — they shape how practitioners read a room, what they notice when nothing seems to be happening, when to press and when to wait. They are wells to draw from, not boxes to check.</p>
+
+  <div class="reveal rd2">
+    <div class="tradition-item">
+      <p class="tradition-name">Contemplative &amp; Somatic Lineages</p>
+      <p class="tradition-roots">Staci Haines · Richard Strozzi-Heckler · Generative Somatics</p>
+      <p class="tradition-desc">Embodied presence and regulation. The practitioner's body as an instrument of organizational diagnosis. The body as site of change — social justice work integrated with somatic practice.</p>
+    </div>
+    <div class="tradition-item">
+      <p class="tradition-name">Liberation &amp; Popular Education</p>
+      <p class="tradition-roots">Paulo Freire · Bayo Akomolafe · Tyson Yunkaporta</p>
+      <p class="tradition-desc">People closest to a problem hold the most accurate picture. Listening from the frontline up is epistemic rigor, not humility.</p>
+    </div>
+    <div class="tradition-item">
+      <p class="tradition-name">The Work That Reconnects</p>
+      <p class="tradition-roots">Joanna Macy · The Great Turning</p>
+      <p class="tradition-desc">The emotional arc of transformation. Grief is information about what matters, not an obstacle to manage past.</p>
+    </div>
+    <div class="tradition-item">
+      <p class="tradition-name">Indigenous &amp; Place-Based Ways of Knowing</p>
+      <p class="tradition-roots">Robin Wall Kimmerer · Tyson Yunkaporta</p>
+      <p class="tradition-desc">Knowledge lives in relationships and places. Reciprocity as practice, not value statement.</p>
+    </div>
+    <div class="tradition-item">
+      <p class="tradition-name">Living Systems &amp; Ecological Intelligence</p>
+      <p class="tradition-roots">Donella Meadows · Otto Scharmer · Nora Bateson</p>
+      <p class="tradition-desc">Organizations as living systems — not machines to be optimized. The question is never "who is broken" but "what does this system want to do?"</p>
+    </div>
+    <div class="tradition-item">
+      <p class="tradition-name">Emergence &amp; Complexity</p>
+      <p class="tradition-roots">Dave Snowden · adrienne maree brown · Cynefin</p>
+      <p class="tradition-desc">What wants to emerge cannot be designed from the past. How we are together in the small mirrors what the whole becomes.</p>
+    </div>
+  </div>
+
+  <p class="body-text reveal" style="margin-top:2rem;max-width:58ch;font-size:.95rem">We also acknowledge that the conditions we help organizations navigate — conflict, power, resource scarcity, structural inequality — are not neutral. The communities and movements we work alongside have been doing this work long before any consultancy named it.</p>
+
+  <p class="reveal" style="margin-top:2rem"><a href="lineage.html" class="btn-g">Full lineage &amp; practice toolkit</a></p>
+</section>
+
+<div class="divider"></div>
+
+<section class="content-section pad" id="methods">
+  <p class="sec-label reveal"><span class="sec-num">03 /</span> Social technologies</p>
+  <h2 class="sec-title reveal" style="margin-bottom:1.4rem">Methods in<br><em>the toolkit.</em></h2>
+  <p class="body-text reveal rd1" style="max-width:58ch;margin-bottom:1rem">Methods are servants of the work, not substitutes for judgment. We draw from these as the situation calls — never because it's what we know, but because it's what the moment requires.</p>
+
+  <div class="method-grid reveal rd2">
+    <span class="method-pill">Sociocracy 3.0</span>
+    <span class="method-pill">Warm Data Labs</span>
+    <span class="method-pill">Theory U</span>
+    <span class="method-pill">Open Space Technology</span>
+    <span class="method-pill">Deep Democracy</span>
+    <span class="method-pill">Liberating Structures</span>
+    <span class="method-pill">Nonviolent Communication</span>
+    <span class="method-pill">Restorative Circles</span>
+    <span class="method-pill">World Café</span>
+    <span class="method-pill">Appreciative Inquiry</span>
+    <span class="method-pill">Bohm Dialogue</span>
+    <span class="method-pill">Cynefin Sense-Making</span>
+    <span class="method-pill">Harvest Facilitation</span>
+    <span class="method-pill">Organizational Constellation</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section-cta pad" id="cta">
+  <h2 class="cta-word reveal">Want to see the approach<br>in <em>action?</em></h2>
+  <p class="cta-sub reveal rd1">Every engagement begins with a conversation — not a proposal.</p>
+  <div class="cta-group reveal rd2">
+    <a href="mailto:hello@limicelia.org" class="btn-p">Begin a conversation</a>
+    <a href="services.html" class="btn-g">See our services</a>
+  </div>
+</section>
+
+
+<footer>
+  <span class="footer-logo">Limicelia</span>
+  <div class="footer-links">
+    <a href="our-approach.html">Our Approach</a>
+    <a href="services.html">Services</a>
+    <a href="mission.html">Mission</a>
+    <!-- Commons Model hidden pending ISI analysis -->
+    <a href="index.html#bios">About</a>
+  </div>
+  <span class="footer-note">ISI 501(c)(3) · Est. 2026</span>
+</footer>
+
+<script>
+(function(){
+  var bd = document.body;
+  var dots = document.querySelectorAll('.ps-dot');
+  var canvas = document.getElementById('mc');
+  var ctx = canvas.getContext('2d');
+  var W, H, nodes = [], edges = [], frame = 0;
+  var rgb = [201,145,74];
+  var PALETTES = {
+    dark:[201,145,74], warm:[192,128,60], slate:[126,170,191],
+    forest:[143,175,120], light:[150,96,28]
+  };
+
+
+  /* ── Time-of-day palette cycling ──────────────────── */
+  function getTimePalette() {
+    var h = new Date().getHours();
+    if (h >= 5  && h < 8)  return 'warm';
+    if (h >= 8  && h < 13) return 'light';
+    if (h >= 13 && h < 17) return 'slate';
+    if (h >= 17 && h < 20) return 'forest';
+    return 'dark';
+  }
+
+  function setPalette(p) {
+    bd.classList.remove('p-warm','p-slate','p-forest','p-light');
+    if (p !== 'dark') bd.classList.add('p-' + p);
+    dots.forEach(function(d){ d.classList.toggle('on', d.dataset.p === p); });
+    rgb = PALETTES[p] || PALETTES.dark;
+  }
+
+  /* Manual click: override for this session */
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){
+      setPalette(d.dataset.p);
+      try { sessionStorage.setItem('lim-manual', d.dataset.p); } catch(e){}
+    });
+  });
+
+  /* On load: manual override wins, otherwise follow the clock */
+  var manual = null;
+  try { manual = sessionStorage.getItem('lim-manual'); } catch(e){}
+  setPalette(manual || getTimePalette());
+
+  /* Check every 5 min — if no manual override, shift with the light */
+  setInterval(function(){
+    var m = null;
+    try { m = sessionStorage.getItem('lim-manual'); } catch(e){}
+    if (!m) setPalette(getTimePalette());
+  }, 300000);
+
+  function buildEdges() {
+    edges = [];
+    var mx = 130;
+    for (var i = 0; i < nodes.length; i++)
+      for (var j = i+1; j < nodes.length; j++) {
+        var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+        var d = Math.sqrt(dx*dx + dy*dy);
+        if (d < mx) edges.push([i, j, d, mx]);
+      }
+  }
+  function initNet() {
+    nodes = []; edges = [];
+    var n = Math.floor(W * H / 28000);
+    for (var i = 0; i < n; i++)
+      nodes.push({
+        x: Math.random()*W, y: Math.random()*H,
+        vx: (Math.random()-.5)*.12, vy: (Math.random()-.5)*.09,
+        r: Math.random()*1.2+.3
+      });
+    buildEdges();
+  }
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight * 3;
+    initNet();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    var r=rgb[0], g=rgb[1], b=rgb[2];
+    for (var e = 0; e < edges.length; e++) {
+      var a = (1 - edges[e][2]/edges[e][3]) * .18;
+      ctx.strokeStyle = 'rgba('+r+','+g+','+b+','+a+')';
+      ctx.lineWidth   = (1 - edges[e][2]/edges[e][3]) * .6;
+      ctx.beginPath();
+      ctx.moveTo(nodes[edges[e][0]].x, nodes[edges[e][0]].y);
+      ctx.lineTo(nodes[edges[e][1]].x, nodes[edges[e][1]].y);
+      ctx.stroke();
+    }
+    for (var ni = 0; ni < nodes.length; ni++) {
+      ctx.fillStyle = 'rgba('+r+','+g+','+b+',.32)';
+      ctx.beginPath();
+      ctx.arc(nodes[ni].x, nodes[ni].y, nodes[ni].r, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+  function tick() {
+    for (var ni = 0; ni < nodes.length; ni++) {
+      nodes[ni].x += nodes[ni].vx; nodes[ni].y += nodes[ni].vy;
+      if (nodes[ni].x < 0 || nodes[ni].x > W) nodes[ni].vx *= -1;
+      if (nodes[ni].y < 0 || nodes[ni].y > H) nodes[ni].vy *= -1;
+    }
+  }
+  function loop() {
+    tick();
+    if (frame % 4 === 0) buildEdges();
+    draw();
+    frame++;
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  loop();
+
+  /* ── Scroll reveal ── */
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+  /* ── Nav scroll state ── */
+  var nav = document.querySelector('.hnav');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
