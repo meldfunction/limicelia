@@ -1,3 +1,5 @@
+**Created:** 20 January 2026 · **Last edited:** 1 August 2026
+
 # Limicelia
 A personal project showcasing creative works and ideas.
 
